@@ -1,6 +1,7 @@
 package com.example.crud.CRUD.API.Simple2.service;
 
 import com.example.crud.CRUD.API.Simple2.domain.product.DtoProductRegister;
+import com.example.crud.CRUD.API.Simple2.domain.product.DtoProductUpdate;
 import com.example.crud.CRUD.API.Simple2.domain.product.Product;
 import com.example.crud.CRUD.API.Simple2.domain.product.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;

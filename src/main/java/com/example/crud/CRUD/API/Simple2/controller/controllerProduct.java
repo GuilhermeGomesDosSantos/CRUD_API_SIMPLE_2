@@ -1,15 +1,13 @@
 package com.example.crud.CRUD.API.Simple2.controller;
 
-import com.example.crud.CRUD.API.Simple2.domain.product.DtoDetailsProduct;
-import com.example.crud.CRUD.API.Simple2.domain.product.DtoProductRegister;
-import com.example.crud.CRUD.API.Simple2.domain.product.Product;
-import com.example.crud.CRUD.API.Simple2.domain.product.ProductRepository;
+import com.example.crud.CRUD.API.Simple2.domain.product.*;
 import com.example.crud.CRUD.API.Simple2.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -45,5 +43,21 @@ public class controllerProduct {
         var users = repository.findAll(pageable);
         var listUser = users.stream().map(DtoDetailsProduct::new).toList();
         return listUser;
+    }
+
+    @DeleteMapping("/deleteProduct/{id}")
+    public ResponseEntity deleteProductId (@PathVariable Long id){
+        repository.deleteById(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/updateProduct/{id}")
+    @Transactional
+    public ResponseEntity updateProduct(@PathVariable Long id, @RequestBody @Valid DtoProductUpdate dtoProductUpdate){
+        var product = repository.getReferenceById(id);
+        product.updateProduct(dtoProductUpdate);
+
+        return ResponseEntity.ok(new DtoDetailsProduct(product));
     }
 }

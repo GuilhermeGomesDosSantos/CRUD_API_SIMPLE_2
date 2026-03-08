@@ -19,6 +19,12 @@ public class Product {
     //public Public(){}
     public Product(){
     }
+    public void updateProduct(DtoProductUpdate dtoProductUpdate){
+        if(dtoProductUpdate.valor() != null) this.valor = dtoProductUpdate.valor();
+        if(dtoProductUpdate.nome() != null) this.nome = dtoProductUpdate.nome();
+        if(dtoProductUpdate.quantidadeEstoque() != null) this.quantidadeEstoque = dtoProductUpdate.quantidadeEstoque();
+        if(dtoProductUpdate.descricao() != null) this.descricao = dtoProductUpdate.descricao();
+    }
 
     public Long getId() {
         return id;
