@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class ExceptionsError {
     @ExceptionHandler(Exception.class)
     public ResponseEntity error404(Exception ex){
+        System.out.println(ex.getLocalizedMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Error: " + ex.getMessage());
     }
 }
